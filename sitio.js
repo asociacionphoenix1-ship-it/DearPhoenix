@@ -142,7 +142,8 @@
       n.hidden = false;
     }
     var v = $('[data-formulario]');
-    if (v && /^https:\/\/docs\.google\.com\/forms\//.test(d.voluntarios || '')) { v.href = d.voluntarios; v.removeAttribute('aria-disabled'); v.target = '_blank'; v.rel = 'noopener'; $('#sin-formulario').hidden = true; }
+    var form = v && (EN && d[v.dataset.formulario + '_en'] || d[v.dataset.formulario]);
+    if (v && /^https:\/\/docs\.google\.com\/forms\//.test(form || '')) { v.href = form; v.removeAttribute('aria-disabled'); v.target = '_blank'; v.rel = 'noopener'; $('#sin-formulario').hidden = true; }
     if (pago) {
       $('#con-yape').hidden = !d.yape; $('#con-tarjeta').hidden = !d.tarjeta; $('#sin-pago').hidden = !!(d.yape || d.tarjeta);
       $('#medios').hidden = !(d.yape && d.tarjeta); $('#de-prueba').hidden = !(d.tarjeta && d.prueba);
