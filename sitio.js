@@ -19,12 +19,21 @@
     'Las donaciones con tarjeta todavía no están activas.': "Card donations aren't active yet.",
     'No pudimos abrir el pago. Intenta de nuevo en un momento.': "We couldn't open the payment. Please try again in a moment.",
     'Escribe un monto entre 1 y 10 000 soles.': 'Enter an amount between 1 and 10,000 soles.', 'Revisa tu correo.': 'Please check your email address.',
+    'No pudimos leer esa foto. Prueba con otra.': "We couldn't read that photo. Please try another one.", 'Puedes subir hasta 4 fotos.': 'You can upload up to 4 photos.', 'Quitar foto': 'Remove photo', 'Foto': 'Photo', 'Copiada': 'Copied',
     'voluntarios': 'volunteers', 'recolectados': 'raised', 'chapters abiertos': 'chapters open', 'kits entregados': 'kits delivered'
   };
   function T(x) { return EN && IN[x] || x; }
 
+  /* Fotos reales: la que esté en config.js reemplaza a su imagen 3D. Si no carga, queda la 3D */
+  var reales = window.PHOENIX && window.PHOENIX.fotos || {};
+  $$('img[data-foto]').forEach(function (i) {
+    var n = i.dataset.foto, antes = i.getAttribute('src'), alt = i.alt; if (!reales[n]) return;
+    i.onerror = function () { i.onerror = null; i.classList.remove('real'); i.src = antes; i.alt = alt; };
+    i.classList.add('real'); i.alt = i.closest('a') ? '' : reales[n]; i.src = antes.replace(/img\/[^/]+$/, 'fotos/' + n + '.jpg');
+  });
+
   /* Salir rápido: reemplaza esta página para que "atrás" no regrese aquí */
-  $$('[data-salir]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.replace('https://www.google.com'); }); });
+  $$('[data-salir]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); try { sessionStorage.clear(); } catch (x) { /* sigue igual */ } location.replace('https://www.google.com'); }); });
 
   /* Menú */
   var menu = $('#menu'), abre = $('#abre-menu');
@@ -60,21 +69,56 @@
   function error(f, t) { var p = $('.error', f); p.textContent = t || ''; p.hidden = !t; }
   function ocupado(b, t) { if (t) { b.dataset.texto = b.textContent; b.textContent = t; b.disabled = true; } else { b.textContent = b.dataset.texto || b.textContent; b.disabled = false; } }
 
+  /* Fotos de ropa: se achican aquí mismo, y al redibujarlas se pierde la ubicación que guarda el celular */
+  var fotos = [], elige = $('#fotos');
+  function achica(a) {
+    return new Promise(function (ok, no) {
+      var i = new Image(), u = URL.createObjectURL(a);
+      i.onload = function () {
+        var e = Math.min(1, 960 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(i.naturalWidth * e)); c.height = Math.max(1, Math.round(i.naturalHeight * e));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.8));
+      };
+      i.onerror = function () { URL.revokeObjectURL(u); no(new Error(T('No pudimos leer esa foto. Prueba con otra.'))); };
+      i.src = u;
+    });
+  }
+  function verFotos() {
+    $('#ver-fotos').replaceChildren.apply($('#ver-fotos'), fotos.map(function (d, n) {
+      var c = document.createElement('div'), i = document.createElement('img'), b = document.createElement('button');
+      i.src = d; i.alt = T('Foto') + ' ' + (n + 1); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', T('Quitar foto') + ' ' + (n + 1));
+      b.onclick = function () { fotos.splice(n, 1); verFotos(); }; c.append(i, b); return c;
+    }));
+  }
+  if (elige) elige.addEventListener('change', function () {
+    var f = elige.form, a = [].slice.call(elige.files); elige.value = ''; error(f, fotos.length + a.length > 4 ? T('Puedes subir hasta 4 fotos.') : '');
+    a.slice(0, 4 - fotos.length).reduce(function (p, x) { return p.then(function () { return achica(x); }).then(function (d) { if (fotos.length < 4) fotos.push(d); verFotos(); }); }, Promise.resolve()).catch(function (x) { error(f, x.message); });
+  });
+
   $$('form[data-tipo]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault(); error(f);
       var b = $('[type=submit]', f), o = {};
       new FormData(f).forEach(function (v, k) { o[k] = k in o ? [].concat(o[k], v) : v; });
       var trampa = o.apellido2; delete o.apellido2;
+      if (o.genero === 'Otro' && o.generoOtro) o.genero = o.generoOtro;
+      var cuerpo = { tipo: f.dataset.tipo, datos: o, apellido2: trampa };
+      if (f.dataset.tipo === 'ropa' && fotos.length) cuerpo.fotos = fotos.map(function (d) { return d.split(',')[1]; });
+      try { if (f.dataset.tipo === 'kit' && sessionStorage.getItem('clave')) cuerpo.clave = sessionStorage.getItem('clave'); } catch (x) { /* sin sesión */ }
       ocupado(b, T('Enviando…'));
-      manda({ tipo: f.dataset.tipo, datos: o, apellido2: trampa }).then(function (r) {
+      manda(cuerpo).then(function (r) {
         ocupado(b); var l = $('#listo-' + f.dataset.tipo); f.hidden = true; l.hidden = false;
         var c = $('[data-codigo]', l); if (c && r.codigo) { c.textContent = r.codigo; c.closest('p').hidden = false; }
+        if (r.clave) { $('[data-clave]', l).textContent = r.clave; try { sessionStorage.setItem('clave', r.clave); } catch (x) { /* entra a mano */ } }
+        if (elige) { fotos = []; verFotos(); }
         f.reset(); dependientes(f); l.focus(); l.scrollIntoView({ block: 'center' });
       }, function (x) { ocupado(b); error(f, x.message); });
     });
   });
   $$('[data-volver]').forEach(function (b) { b.addEventListener('click', function () { var t = b.dataset.volver; $('#listo-' + t).hidden = true; $('form[data-tipo=' + t + ']').hidden = false; }); });
+
+  $$('[data-copia]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard.writeText($('[data-clave]').textContent).then(function () { b.textContent = T('Copiada'); }, function () { getSelection().selectAllChildren($('[data-clave]')); }); }); });
 
   /* Donar */
   var pago = $('#pago');
