@@ -30,7 +30,7 @@
 <div style="flex: 1; padding: 36px clamp(20px, 5vw, 76px) 84px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
 <div style="position: relative; z-index: 2; flex: 1.4 1 420px; display: flex; flex-direction: column; gap: 24px">
 <h1 style="margin: 0; font-weight: 400; font-size: clamp(50px, 7.4vw, 112px); line-height: 1.02; letter-spacing: -0.045em; color: #FAF3EA; text-wrap: balance; ">Pide tu Kit <em style="font-family: Fraunces, serif; font-style: italic; font-weight: 400; color: #E9BCC0; letter-spacing: -0.02em">Esencial</em></h1>
-<p style="margin: 0; max-width: 520px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4">Es gratis. Solo te preguntamos lo necesario para armar tu caja y hacértela llegar.</p>
+<p style="margin: 0; max-width: 520px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4">Es gratis. Solo te preguntamos lo necesario para armar tu caja y hacértela llegar. Por ahora entregamos los kits solo en Perú.</p>
 
 </div>
 <img src="img/cajas.webp" width="776" height="711" alt="Dos cajas, una con logo y otra sin logo" style="position: relative; z-index: 1; flex: 1 1 320px; min-width: 0; max-height: 460px; object-fit: contain; max-height: 360px">
@@ -86,15 +86,20 @@
 </fieldset>
 
 <fieldset>
-<legend style="font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.04em">3. Cómo la recibes</legend>
+<legend style="font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.04em">3. Dónde estás y cómo la recibes</legend>
 <div style="border-top: 2px solid #E9BCC0; margin-top: 14px; padding-top: 20px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; gap: 4px 40px">
-<label class="op"><input class="marca" type="radio" name="entrega" value="Punto seguro" checked>La recojo en un punto seguro</label>
-<label class="op"><input class="marca" type="radio" name="entrega" value="Envío">Quiero que me la envíen</label>
+<label class="op"><input class="marca" type="radio" name="entrega" value="Punto seguro" required>Estoy en Perú y la recojo en un punto seguro</label>
+<label class="op"><input class="marca" type="radio" name="entrega" value="Envío">Estoy en Perú y quiero que me la envíen</label>
+<label class="op"><input class="marca" type="radio" name="entrega" value="Fuera de Perú">Estoy en otro país</label>
 </div>
 <div data-si="entrega=Punto seguro"><div data-caja hidden>
 <label class="et">Punto de recojo<select class="campo" name="punto" data-dato="puntos"></select></label>
 </div><p data-sin="puntos" style="margin: 0">Te diremos cuál es el punto seguro cuando te escribamos.</p></div>
+<div data-si="entrega=Fuera de Perú" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">Nos alegra mucho que estés aquí. Por ahora no podemos enviar kits fuera de Perú, pero mándanos tu formulario igual y te escribimos para ver cómo acompañarte.</p>
+<label class="et">¿En qué país y ciudad estás?<input class="campo" name="direccion" placeholder="Ej. Quito, Ecuador" maxlength="120" autocomplete="off" required></label>
+</div>
 <div data-si="entrega=Envío">
 <div style="display: flex; flex-wrap: wrap; gap: 22px">
 <label class="et" style="flex: 2 1 320px">Dirección<input class="campo" name="direccion" required></label>
