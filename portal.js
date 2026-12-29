@@ -17,7 +17,58 @@
     'Esta web todavía no está conectada.': "This site isn't connected yet.", 'No hay conexión. Intenta de nuevo.': "There's no connection. Please try again.", 'No pudimos cargarlo. Intenta de nuevo.': "We couldn't load it. Please try again.",
     'Esa clave no funciona. Revísala o escríbenos para darte una nueva.': "That key doesn't work. Check it, or write to us for a new one.", 'Esa fecha ya no está disponible.': 'That date is no longer available.', 'Ya no quedan cupos.': 'There are no spots left.', 'No encontramos un kit con ese código.': "We couldn't find a kit with that code.",
     'Anota entre 15 minutos y 12 horas por día.': 'Log between 15 minutes and 12 hours per day.', 'Elige un día de los últimos 90.': 'Choose a day in the last 90.', 'Cuéntanos qué hiciste.': 'Tell us what you did.', 'El chat no está abierto.': "The chat isn't open.", 'Estamos recibiendo muchas respuestas. Intenta en unos minutos.': "We're getting a lot of answers. Please try again in a few minutes.",
+    'Te avisamos a': 'We email you at', 'Cambiar correo': 'Change email', 'Correo': 'Email', 'Leer las reglas': 'Read the rules', 'Escribe un correo válido.': 'Enter a valid email.', 'Marca las tres casillas para continuar.': 'Tick all three boxes to continue.', 'Primero lee y acepta las reglas.': 'Please read and accept the rules first.',
     'Llevar mi kit a este portal': 'Add my kit to this portal', 'Algo cambió. Entra otra vez.': 'Something changed. Please sign in again.'
+  };
+  /* Reglas de voluntarios. Si cambias algo importante, sube también REGLAS en el código de la hoja para que todos las vuelvan a leer. */
+  var REGLAS = EN ? {
+    titulo: 'Before you start', intro: 'You are going to be close to people who are trusting you. Take your time reading this.',
+    partes: [
+      ['The rules', 'crema', [
+        ['Protect what they tell you.', "Don't share names, screenshots, photos or stories. Each person decides who knows they are trans. The only exception is when someone is in danger."],
+        ['Respect their name, their pronouns and their pace.', "Don't ask for explanations and don't assume anything."],
+        ['Support happens here, in the portal.', "Don't move the conversation to another app, don't ask for or give out addresses or passwords, and don't arrange to meet on your own."],
+        ['An adult and a minor never talk alone.', 'Not here and not anywhere else.'],
+        ['Nothing romantic or sexual.', 'Never flirt, and never ask for or send intimate photos.'],
+        ['No money and no gifts.', "Don't ask for, lend or accept anything. Kits always go through Phoenix."],
+        ["Don't give medical advice.", 'If they ask about hormones, medicines or binding, tell them to see a health professional.'],
+        ["Never promise to keep a danger secret.", 'You can say: "I care about you, so I need to tell someone who can help."']]],
+      ['If someone is in danger', 'rosa', [
+        ['When it counts.', 'They talk about hurting themselves or not wanting to live, someone is hurting them, they were thrown out, or an adult is asking them for things that are not okay.'],
+        ['Stay with them and believe them.', "Thank them for telling you. Don't argue and don't try to solve it alone."],
+        ['Get help right away.', 'Tap "Ask a moderator for help" and tell an adult you trust. The moderator may take hours to see it, so if it is urgent, don\'t wait.'],
+        ['Share these numbers.', 'In Peru: 113, option 5 (mental health), 100 (family or sexual violence), 106 (medical emergency) and 105 (police). In another country, the local emergency number.']]],
+      ['What helps', 'azul', [
+        ['Listen more than you advise.', 'You can ask: "Do you want me to listen, or to think it through together?"'],
+        ['Be clear about your time.', "You don't have to reply right away. If you'll be away for a few days, let them know."],
+        ["If you don't know, say so.", "It's better than making it up."],
+        ['Take care of yourself too.', "You don't have to fix everything. You can rest, or ask for someone else to take over, without explaining why."]]]],
+    casillas: ['I read the rules and I will follow them.', 'I know what to do if someone is in danger.', 'I understand that a moderator can read the chats, and that breaking these rules means leaving the program.'],
+    correo: 'Which email should we use when someone writes to you?', nota: "The email doesn't say who wrote or what it's about.", entrar: 'Accept and go in', volver: 'Back to my portal'
+  } : {
+    titulo: 'Antes de empezar', intro: 'Vas a estar cerca de personas que confían en ti. Lee esto con calma.',
+    partes: [
+      ['Las reglas', 'crema', [
+        ['Cuida lo que te cuentan.', 'No compartas nombres, capturas, fotos ni historias. Cada persona decide quién sabe que es trans. La única excepción es cuando alguien está en peligro.'],
+        ['Respeta su nombre, sus pronombres y su ritmo.', 'No pidas explicaciones ni des nada por hecho.'],
+        ['El acompañamiento es aquí, en el portal.', 'No lleves la conversación a otra app, no pidas ni des direcciones o contraseñas, y no quedes en persona por tu cuenta.'],
+        ['Un adulto y un menor nunca hablan a solas.', 'Ni aquí ni en ningún otro lugar.'],
+        ['Nada romántico ni sexual.', 'Nunca coquetees, ni pidas o envíes fotos íntimas.'],
+        ['Sin dinero ni regalos.', 'No pidas, prestes ni recibas nada. Los kits siempre pasan por Phoenix.'],
+        ['No des consejos médicos.', 'Si te preguntan por hormonas, medicinas o cómo usar un binder, diles que lo vean con un profesional de salud.'],
+        ['Nunca prometas guardar en secreto un peligro.', 'Puedes decir: "Me importas, por eso necesito contárselo a alguien que pueda ayudar".']]],
+      ['Si alguien está en peligro', 'rosa', [
+        ['Cuándo.', 'Habla de hacerse daño o de no querer vivir, alguien le hace daño, le echaron de su casa, o un adulto le pide cosas que no están bien.'],
+        ['Quédate y créele.', 'Agradécele que te lo cuente. No discutas ni intentes resolverlo sin ayuda.'],
+        ['Pide ayuda en ese momento.', 'Toca "Pedir ayuda a un moderador" y avisa a un adulto de confianza. El moderador puede tardar horas en verlo: si es urgente, no esperes.'],
+        ['Pásale estos números.', 'En Perú: 113, opción 5 (salud mental), 100 (violencia familiar o sexual), 106 (emergencia médica) y 105 (policía). En otro país, el número de emergencias de ahí.']]],
+      ['Lo que ayuda', 'azul', [
+        ['Escucha más de lo que aconsejas.', 'Puedes preguntar: "¿Quieres que te escuche o que lo pensemos en equipo?"'],
+        ['Sé claro con tu tiempo.', 'No tienes que responder al instante. Si no vas a estar unos días, avísale.'],
+        ['Si no sabes algo, dilo.', 'Es mejor que inventar.'],
+        ['Cuídate también.', 'No te toca resolverlo todo. Puedes descansar o pedir que otra persona siga, sin dar explicaciones.']]]],
+    casillas: ['Leí las reglas y las voy a cumplir.', 'Sé qué hacer si alguien está en peligro.', 'Entiendo que un moderador puede leer los chats y que, si rompo estas reglas, salgo del programa.'],
+    correo: '¿A qué correo te avisamos cuando te escriban?', nota: 'El correo no dice quién te escribió ni de qué se trata.', entrar: 'Aceptar y entrar', volver: 'Volver a mi portal'
   };
   function T(x) { return EN && IN[x] || x; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -83,7 +134,34 @@
     var c = tarjeta(T('A quién acompañas'), 'azul');
     if (!D.acompana.length) c.append(el('p', '', T('Todavía no tienes a nadie asignado.')));
     D.acompana.forEach(function (p) { var g = el('div', 'kit'); g.className += ' tarj-in'; con(g, el('p', 'nombre', p.nombre + (p.pronombres ? ' (' + p.pronombres + ')' : ''))); c.append(g); estadoChat(g, p); });
+    var a = el('div', 'kit'), t = el('p', 'chico', T('Te avisamos a') + ' ' + D.avisos), f = el('div', 'fila');
+    var cambia = el('button', 'bt linea', T('Cambiar correo')), lee = el('button', 'bt linea', T('Leer las reglas')); cambia.type = lee.type = 'button';
+    cambia.onclick = function () { f.replaceWith(forma([campo(T('Correo'), 'correo', 'email', { value: D.avisos, maxLength: 200, autocomplete: 'email' })], T('Guardar'), function (d) { return haz('avisos', d); })); };
+    lee.onclick = function () { reglas(false); };
+    c.append(con(a, t, con(f, cambia, lee)));
     return c;
+  }
+  /* Con acepta, son obligatorias: el servidor no deja entrar ni usar el chat antes de aceptarlas. */
+  function reglas(acepta) {
+    clearInterval(reloj); abierta = '';
+    if (acepta) $('saludo').replaceChildren(T('Hola,') + ' ', el('em', '', D.nombre + '.'));
+    $('bajada').textContent = REGLAS.intro;
+    $('entrar').hidden = true; $('portal').hidden = false; $('salir-portal').hidden = false;
+    var todo = REGLAS.partes.map(function (p, n) {
+      var c = tarjeta(p[0], p[1] + ' ancha reglas'), u = el(n ? 'ul' : 'ol');
+      p[2].forEach(function (x) { u.append(con(el('li'), el('strong', '', x[0]), ' ' + x[1])); });
+      return con(c, u);
+    });
+    if (acepta) {
+      var c = tarjeta(REGLAS.titulo, 'crema ancha'), m = REGLAS.casillas.map(function (x) {
+        var l = el('label', 'casilla'), i = el('input', 'marca'); i.type = 'checkbox'; i.required = true; return con(l, i, el('span', '', x));
+      });
+      var e = campo(REGLAS.correo, 'correo', 'email', { value: D.avisos || '', maxLength: 200, autocomplete: 'email' }); e.append(el('span', 'chico nota', REGLAS.nota));
+      var f = forma(m.concat(e), REGLAS.entrar, function (d) { return haz('aceptarReglas', { acepto: m.every(function (l) { return l.firstChild.checked; }), correo: d.correo }).then(function () { scrollTo(0, 0); }); });
+      f.className += ' una'; todo.push(con(c, f));
+    } else { var v = el('button', 'bt', REGLAS.volver); v.type = 'button'; v.onclick = function () { pinta(); }; todo.push(con(el('div', 'ancha'), v)); }
+    $('tarjetas').replaceChildren.apply($('tarjetas'), todo);
+    scrollTo(0, 0);
   }
   function tAgenda(titulo, vacio, lista, clase) {
     var c = tarjeta(titulo, clase);
@@ -131,6 +209,7 @@
   }
 
   function pinta() {
+    if (D.tipo === 'reglas') return reglas(true);
     clearInterval(reloj); abierta = '';
     var v = D.tipo === 'voluntario', t = function (x) { return D.agenda.filter(function (e) { return e.junta === x; }); };
     $('saludo').replaceChildren(T('Hola,') + ' ', el('em', '', D.nombre + '.'));
